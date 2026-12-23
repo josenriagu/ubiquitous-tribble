@@ -7,9 +7,7 @@ afterEach(cleanup);
 describe('Test suite for Hero', () => {
   it('renders the headline role', () => {
     const { getByText } = render(<Hero />);
-    expect(
-      getByText('Full stack software engineer · Frontend focused'),
-    ).toBeInTheDocument();
+    expect(getByText('Full stack software engineer')).toBeInTheDocument();
   });
 
   it('puts the tagline on its own line inside the heading', () => {

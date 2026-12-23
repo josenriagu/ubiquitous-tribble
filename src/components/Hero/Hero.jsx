@@ -11,9 +11,7 @@ function Hero() {
     <HeroTile className="tile" style={{ '--d': 8 }} aria-labelledby="hero-h">
       <div>
         <div className="hero-top">
-          <p className="label">
-            Full stack software engineer · Frontend focused
-          </p>
+          <p className="label">Full stack software engineer</p>
           <div className="hero-tools">
             <ThemeToggle />
             <img
