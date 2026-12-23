@@ -91,6 +91,10 @@ export const ProjectTile = styled.article`
       }
     }
   }
+  .status {
+    padding-block: 0.5rem;
+    color: var(--dark-gold);
+  }
   @media ${screens.desktop} {
     &.wide .pbody {
       max-width: 27rem;

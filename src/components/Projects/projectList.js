@@ -1,3 +1,5 @@
+import paltreev from '../../assets/work/paltreev-2000.webp';
+import paltreevSmall from '../../assets/work/paltreev-1200.webp';
 import chune from '../../assets/work/chune-1000.webp';
 import chuneSmall from '../../assets/work/chune-600.webp';
 import fraqshares from '../../assets/work/fraqshares-640.webp';
@@ -12,8 +14,29 @@ import readeoSmall from '../../assets/work/readeo-600.webp';
 const wideSizes = '(min-width: 1060px) 50rem, (min-width: 700px) 92vw, 37rem';
 const narrowSizes = '37rem';
 
-// wide cards span eight of the twelve desktop columns, the others four
+// wide cards span eight of the twelve desktop columns, full ones all twelve,
+// the others four. A card with no links shows its status instead.
 export const projectList = [
+  {
+    id: 'paltreev',
+    title: 'Paltreev',
+    description: 'Hire nearby Nigerian artisans after watching their work.',
+    tags: ['React Native', 'Expo', 'Node.js', 'PostgreSQL'],
+    links: [],
+    status: 'Launching soon',
+    wide: true,
+    full: true,
+    shot: {
+      src: paltreev,
+      srcSet: `${paltreevSmall} 1200w, ${paltreev} 2000w`,
+      sizes: '74rem',
+      width: 2000,
+      height: 625,
+      // keeps the middle phone in view when a narrow card crops the sides
+      position: '78% 0',
+      alt: 'Three Paltreev screens on phones: the home screen asking "What can we get done today?", the Showroom feed with a newly tiled bathroom posted by a verified plumber, and an artisan\'s profile with a Hire button.',
+    },
+  },
   {
     id: 'chune',
     title: 'Chune',
@@ -36,7 +59,7 @@ export const projectList = [
     title: 'Fraqshares',
     description: 'Co-invest in verified businesses and real estate listings',
     tags: ['Nuxt', 'Laravel', 'MySQL'],
-    links: [{ href: 'https://app.fraqshares.com', text: 'app.fraqshares.com' }],
+    links: [{ href: 'https://fraqshares.com', text: 'fraqshares.com' }],
     wide: false,
     shot: {
       src: fraqshares,

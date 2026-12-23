@@ -5,8 +5,15 @@ export const firstYear = 2017;
 // role is current. period is the date text shown, written by hand.
 export const roles = [
   {
+    company: 'Paltreev',
+    title: 'Co-founder',
+    period: 'Sep 2026 to now',
+    start: [2026, 9],
+    end: null,
+  },
+  {
     company: 'Chune and Fraqshares',
-    title: 'Co-founder and software engineer',
+    title: 'Lead full stack engineer',
     period: 'Feb 2026 to now',
     start: [2026, 2],
     end: null,
@@ -20,13 +27,13 @@ export const roles = [
   },
   {
     company: 'Readeo',
-    title: 'Full stack engineer',
+    title: 'Full stack engineer (contract)',
     period: 'Jul 2020 to Jun 2023',
     start: [2020, 7],
     end: [2023, 6],
   },
   {
-    company: 'Paltreev',
+    company: 'Self-employed',
     title: 'Freelance web developer',
     period: 'Feb 2017 to Jul 2020',
     start: [2017, 2],

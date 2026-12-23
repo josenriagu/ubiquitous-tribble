@@ -44,13 +44,12 @@ function Location() {
         </span>
         <div>
           <h2 id="loc-h">Location</h2>
-          <p>Abuja, Nigeria</p>
+          <p>UTC+1</p>
         </div>
       </div>
       <div>
         <p className="clock">
           <span data-testid="clock">{clock}</span>
-          <small>WAT</small>
         </p>
         <p className="sub">Working remotely with global teams.</p>
       </div>

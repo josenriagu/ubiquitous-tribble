@@ -2,6 +2,11 @@ import ExternalLink from '../ExternalLink';
 import { projectList } from './projectList';
 import { ProjectTile } from './Projects.styled';
 
+const columns = ({ full, wide }) => {
+  if (full) return { '--d': 12 };
+  return wide ? { '--d': 8 } : { '--d': 4, '--t': 6 };
+};
+
 const Projects = () => {
   return (
     <>
@@ -9,7 +14,7 @@ const Projects = () => {
         <ProjectTile
           key={project.id}
           className={project.wide ? 'tile wide' : 'tile'}
-          style={project.wide ? { '--d': 8 } : { '--d': 4, '--t': 6 }}
+          style={columns(project)}
           aria-labelledby={`${project.id}-h`}
         >
           <ul className="tags">
@@ -26,6 +31,9 @@ const Projects = () => {
                   {link.text}
                 </ExternalLink>
               ))}
+              {project.status && (
+                <span className="status">{project.status}</span>
+              )}
             </p>
           </div>
           <img

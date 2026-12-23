@@ -4,19 +4,21 @@ import Location from '../Location';
 afterEach(cleanup);
 
 describe('Test suite for Location', () => {
-  it('names the place and how the work is done', () => {
+  it('names the time zone and how the work is done', () => {
     const { getByText, getByRole } = render(<Location />);
     expect(getByRole('heading')).toHaveTextContent('Location');
-    expect(getByText('Abuja, Nigeria')).toBeInTheDocument();
+    expect(getByText('UTC+1')).toBeInTheDocument();
     expect(
       getByText('Working remotely with global teams.'),
     ).toBeInTheDocument();
   });
 
-  it('shows the time in Abuja, marked WAT', () => {
+  it('shows the local time, with no zone label beside it', () => {
     const { getByTestId } = render(<Location />);
     expect(getByTestId('clock').textContent).toMatch(/^\d{2}:\d{2}$/);
-    expect(getByTestId('clock').parentElement).toHaveTextContent(/WAT$/);
+    expect(getByTestId('clock').parentElement).toHaveTextContent(
+      /^\d{2}:\d{2}$/,
+    );
   });
 
   it('draws the map as decoration with the dot on Abuja', () => {

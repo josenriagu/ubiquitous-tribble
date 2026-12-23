@@ -9,7 +9,7 @@ describe('Test suite for Profiles', () => {
     const links = Array.from(getByLabelText('Profiles').querySelectorAll('a'));
     expect(links.map((link) => link.href)).toEqual([
       'https://github.com/josenriagu',
-      'https://twitter.com/josenriagu',
+      'https://x.com/josenriagu',
       'https://linkedin.com/in/josemarianriagu',
     ]);
   });

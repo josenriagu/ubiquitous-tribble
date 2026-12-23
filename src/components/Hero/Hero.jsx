@@ -33,9 +33,9 @@ function Hero() {
       <p className="lede">
         <span data-testid="years">{yearsLabel(now)}</span> of shipping web
         products with React and TypeScript, from the first conversation with a
-        user to the release and everything after it. Co-founder of two live
-        products, and before that a core maintainer of an open-source framework
-        for five years.
+        user to the release and everything after it. Co-founder of Paltreev and
+        lead full stack engineer on Chune and Fraqshares. Before that, a core
+        maintainer of an open-source framework for five years.
       </p>
     </HeroTile>
   );

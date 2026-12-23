@@ -19,13 +19,13 @@ describe('Test suite for App', () => {
     const levels = Array.from(
       container.querySelectorAll('h1, h2, h3, h4, h5, h6'),
     ).map((el) => el.tagName);
-    expect(levels).toEqual(['H1', ...Array(10).fill('H2')]);
+    expect(levels).toEqual(['H1', ...Array(11).fill('H2')]);
   });
 
   it('labels every section and article by its own heading', () => {
     const { container } = render(<App />);
     const blocks = Array.from(container.querySelectorAll('section, article'));
-    expect(blocks).toHaveLength(11);
+    expect(blocks).toHaveLength(12);
     blocks.forEach((block) => {
       const id = block.getAttribute('aria-labelledby');
       expect(id).toBeTruthy();
@@ -42,6 +42,7 @@ describe('Test suite for App', () => {
       'Josemaria Nriagu.',
       'Location',
       'Toolkit',
+      'Paltreev',
       'Chune',
       'Fraqshares',
       'AKASHA World',

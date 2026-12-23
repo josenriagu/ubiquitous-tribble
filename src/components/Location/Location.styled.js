@@ -101,13 +101,6 @@ export const LocationTile = styled.section`
     line-height: 1;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
-    small {
-      font-size: 0.4em;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: 0;
-      margin-left: 0.2em;
-    }
   }
   @media ${screens.reducedMotion} {
     .ping,

@@ -16,9 +16,22 @@ const within = (article) => ({
 });
 
 describe('Test suite for Projects', () => {
+  it('renders Paltreev first, with its status and no link', () => {
+    const { getAllByRole } = render(<Projects />);
+    const card = getAllByRole('article')[0];
+    expect(within(card)).toEqual({
+      title: 'Paltreev',
+      what: 'Hire nearby Nigerian artisans after watching their work.',
+      tags: ['React Native', 'Expo', 'Node.js', 'PostgreSQL'],
+      links: [],
+    });
+    expect(card.querySelector('.status')).toHaveTextContent('Launching soon');
+    expect(getAllByRole('article')[1].querySelector('.status')).toBeNull();
+  });
+
   it('renders Chune with its approved copy', () => {
     const { getAllByRole } = render(<Projects />);
-    expect(within(getAllByRole('article')[0])).toEqual({
+    expect(within(getAllByRole('article')[1])).toEqual({
       title: 'Chune',
       what: "Be an early backer for your favorite artists' releases.",
       tags: ['React', 'Vite', 'Tailwind CSS', 'React Native'],
@@ -28,17 +41,17 @@ describe('Test suite for Projects', () => {
 
   it('renders Fraqshares with its approved copy', () => {
     const { getAllByRole } = render(<Projects />);
-    expect(within(getAllByRole('article')[1])).toEqual({
+    expect(within(getAllByRole('article')[2])).toEqual({
       title: 'Fraqshares',
       what: 'Co-invest in verified businesses and real estate listings',
       tags: ['Nuxt', 'Laravel', 'MySQL'],
-      links: [['app.fraqshares.com', 'https://app.fraqshares.com']],
+      links: [['fraqshares.com', 'https://fraqshares.com']],
     });
   });
 
   it('renders AKASHA World with links that still resolve', () => {
     const { getAllByRole } = render(<Projects />);
-    const akasha = within(getAllByRole('article')[2]);
+    const akasha = within(getAllByRole('article')[3]);
     expect(akasha).toEqual({
       title: 'AKASHA World',
       what: 'Self-organise and build distributed apps in communities.',
@@ -58,7 +71,7 @@ describe('Test suite for Projects', () => {
 
   it('renders Readeo BookChat with its approved copy', () => {
     const { getAllByRole } = render(<Projects />);
-    expect(within(getAllByRole('article')[3])).toEqual({
+    expect(within(getAllByRole('article')[4])).toEqual({
       title: 'Readeo BookChat',
       what: 'Read picture books together with your little ones.',
       tags: ['React', 'TypeScript'],
@@ -79,7 +92,7 @@ describe('Test suite for Projects', () => {
   it('gives every card a described screenshot in two sizes', () => {
     const { getAllByRole } = render(<Projects />);
     const shots = getAllByRole('img');
-    expect(shots).toHaveLength(4);
+    expect(shots).toHaveLength(5);
     shots.forEach((shot) => {
       expect(shot.alt.length).toBeGreaterThan(20);
       expect(shot.getAttribute('srcset')).toMatch(
@@ -98,7 +111,7 @@ describe('Test suite for Projects', () => {
     links.forEach((link) => {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveTextContent('(opens in a new tab)');
-      expect(link.querySelector('[aria-hidden="true"]')).toHaveTextContent('↗');
+      expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
     });
   });
 });
