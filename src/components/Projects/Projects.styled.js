@@ -19,6 +19,13 @@ export const ProjectTile = styled.article`
   content-visibility: auto;
   contain-intrinsic-size: auto 23rem;
   padding: 1.1rem;
+  /* neither takes a place in the column, or the words would move */
+  picture {
+    display: contents;
+  }
+  source {
+    display: none;
+  }
   .pshot {
     position: absolute;
     top: 0;

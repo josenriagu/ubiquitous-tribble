@@ -1,6 +1,10 @@
 import ExternalLink from '../ExternalLink';
+import { sizes } from '../../styles/variables';
 import { projectList } from './projectList';
 import { ProjectTile } from './Projects.styled';
+
+// between the two layout breakpoints
+const tabletOnly = `(min-width: ${sizes.tablet}) and (max-width: ${parseFloat(sizes.desktop) - 0.02}px)`;
 
 const columns = ({ full, wide }) => {
   if (full) return { '--d': 12 };
@@ -36,18 +40,27 @@ const Projects = () => {
               )}
             </p>
           </div>
-          <img
-            className="pshot"
-            style={{ objectPosition: project.shot.position }}
-            src={project.shot.src}
-            srcSet={project.shot.srcSet}
-            sizes={project.shot.sizes}
-            alt={project.shot.alt}
-            width={project.shot.width}
-            height={project.shot.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <picture>
+            {project.shot.tablet && (
+              <source
+                media={tabletOnly}
+                srcSet={project.shot.tablet.srcSet}
+                sizes={project.shot.tablet.sizes}
+              />
+            )}
+            <img
+              className="pshot"
+              style={{ objectPosition: project.shot.position }}
+              src={project.shot.src}
+              srcSet={project.shot.srcSet}
+              sizes={project.shot.sizes}
+              alt={project.shot.alt}
+              width={project.shot.width}
+              height={project.shot.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </ProjectTile>
       ))}
     </>

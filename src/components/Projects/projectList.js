@@ -4,6 +4,8 @@ import chune from '../../assets/work/chune-1000.webp';
 import chuneSmall from '../../assets/work/chune-600.webp';
 import fraqshares from '../../assets/work/fraqshares-640.webp';
 import fraqsharesSmall from '../../assets/work/fraqshares-420.webp';
+import fraqsharesWide from '../../assets/work/fraqshares-wide-1600.webp';
+import fraqsharesWideSmall from '../../assets/work/fraqshares-wide-1000.webp';
 import akasha from '../../assets/work/akasha-1000.webp';
 import akashaSmall from '../../assets/work/akasha-600.webp';
 import readeo from '../../assets/work/readeo-1000.webp';
@@ -64,7 +66,12 @@ export const projectList = [
     shot: {
       src: fraqshares,
       srcSet: `${fraqsharesSmall} 420w, ${fraqshares} 640w`,
-      sizes: '(min-width: 1060px) 26rem, (min-width: 700px) 50vw, 100vw',
+      sizes: '(min-width: 1060px) 26rem, 100vw',
+      // on tablets this card is as wide as the grid, so it gets a wide image
+      tablet: {
+        srcSet: `${fraqsharesWideSmall} 1000w, ${fraqsharesWide} 1600w`,
+        sizes: '62rem',
+      },
       width: 640,
       height: 800,
       alt: "Fraqshares' landing page, headed Buy, sell, and own shares in real estate and businesses.",

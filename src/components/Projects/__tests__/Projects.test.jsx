@@ -104,6 +104,17 @@ describe('Test suite for Projects', () => {
     });
   });
 
+  it('gives only Fraqshares a separate wide image, for tablets', () => {
+    const { container } = render(<Projects />);
+    const sources = container.querySelectorAll('source');
+    expect(sources).toHaveLength(1);
+    expect(sources[0].closest('article')).toHaveTextContent('Fraqshares');
+    expect(sources[0].media).toBe(
+      '(min-width: 700px) and (max-width: 1059.98px)',
+    );
+    expect(sources[0].srcset).toMatch(/\.webp 1000w, .*\.webp 1600w$/);
+  });
+
   it('tells assistive technology that links open in a new tab', () => {
     const { getAllByRole } = render(<Projects />);
     const links = getAllByRole('link');
