@@ -1,28 +1,4 @@
-import styled, { keyframes } from 'styled-components';
-import { screens } from '../../styles/variables';
-
-const ping = keyframes`
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
-`;
-
-// the same motion under a second name, so hovering can start it again
-const pingAgain = keyframes`
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
-`;
+import styled from 'styled-components';
 
 export const LocationTile = styled.section`
   display: flex;
@@ -45,21 +21,10 @@ export const LocationTile = styled.section`
     stroke-width: 0.56;
     stroke-linecap: round;
   }
-  .here {
-    fill: var(--gold);
-  }
-  /* pulses three times on load, and twice more whenever the tile is hovered */
-  .ping {
-    fill: none;
+  /* the UTC+1 band */
+  .zone {
     stroke: var(--gold);
-    stroke-width: 0.4;
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ${ping} 1.5s ease-out 0.8s 3 backwards;
-  }
-  &:hover .ping {
-    animation: ${pingAgain} 1.5s ease-out 2;
+    stroke-opacity: 1;
   }
   .loc-top {
     display: flex;
@@ -101,12 +66,5 @@ export const LocationTile = styled.section`
     line-height: 1;
     letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
-  }
-  @media ${screens.reducedMotion} {
-    .ping,
-    &:hover .ping {
-      animation: none;
-      opacity: 0;
-    }
   }
 `;

@@ -67,7 +67,7 @@ export const projectList = [
       sizes: '(min-width: 1060px) 26rem, (min-width: 700px) 50vw, 100vw',
       width: 640,
       height: 800,
-      alt: "Fraqshares' sign-in page, headed Real Estate Investing, Fractionalized.",
+      alt: "Fraqshares' landing page, headed Buy, sell, and own shares in real estate and businesses.",
     },
   },
   {

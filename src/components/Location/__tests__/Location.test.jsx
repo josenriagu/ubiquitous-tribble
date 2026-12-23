@@ -21,7 +21,7 @@ describe('Test suite for Location', () => {
     );
   });
 
-  it('draws the map as decoration with the dot on Abuja', () => {
+  it('draws the map as decoration with the UTC+1 band picked out', () => {
     const { container } = render(<Location />);
     const map = container.querySelector('svg.map');
     expect(map).toHaveAttribute('aria-hidden', 'true');
@@ -29,9 +29,10 @@ describe('Test suite for Location', () => {
     expect(map.querySelector('.dots').getAttribute('d').length).toBeGreaterThan(
       10000,
     );
-    ['.here', '.ping'].forEach((dot) => {
-      expect(map.querySelector(dot)).toHaveAttribute('cx', '57.26');
-      expect(map.querySelector(dot)).toHaveAttribute('cy', '21.73');
-    });
+    const band = map.querySelector('.zone').getAttribute('d');
+    const columns = [...band.matchAll(/M([\d.]+) /g)].map(([, x]) => Number(x));
+    expect(Math.min(...columns)).toBe(57.5);
+    expect(Math.max(...columns)).toBe(61.5);
+    expect(map.querySelector('circle')).toBeNull();
   });
 });

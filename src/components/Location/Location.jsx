@@ -3,7 +3,7 @@ import useHydrated from '../../hooks/useHydrated';
 import { worldMap } from './worldMap';
 import { LocationTile } from './Location.styled';
 
-// current time in Abuja, falling back to the bare offset
+// current time in UTC+1, falling back to the bare offset
 const localTime = (now) => {
   try {
     return new Intl.DateTimeFormat('en-GB', {
@@ -20,7 +20,7 @@ function Location() {
   const now = useNow();
   // the prerendered markup cannot know what time the visitor opens it
   const clock = useHydrated() ? localTime(now) : 'UTC+1';
-  const { width, height, abuja, dots } = worldMap;
+  const { width, height, zone, dots } = worldMap;
 
   return (
     <LocationTile className="tile" aria-labelledby="loc-h">
@@ -32,8 +32,7 @@ function Location() {
         focusable="false"
       >
         <path className="dots" d={dots} />
-        <circle className="ping" cx={abuja.x} cy={abuja.y} r="1.1" />
-        <circle className="here" cx={abuja.x} cy={abuja.y} r="1.1" />
+        <path className="dots zone" d={zone} />
       </svg>
       <div className="loc-top">
         <span className="pin" aria-hidden="true">

@@ -16,7 +16,7 @@ describe('Test suite for Profiles', () => {
 
   it('names each link in text and hides its icon', () => {
     const { getAllByRole } = render(<Profiles />);
-    const names = ['GitHub', 'Twitter', 'LinkedIn'];
+    const names = ['GitHub', 'X', 'LinkedIn'];
     getAllByRole('link').forEach((link, idx) => {
       expect(link).toHaveTextContent(`${names[idx]} (opens in a new tab)`);
       expect(link).toHaveAttribute('target', '_blank');
